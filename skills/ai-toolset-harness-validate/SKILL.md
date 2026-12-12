@@ -99,20 +99,14 @@ Then wait. Go on once the user confirms, and take in any correction they make.
 Do this before looking at the repository, so that you judge it against the present
 and not against memory.
 
-1. **Version.** Find the installed version of the harness, if it is installed.
-2. **Documentation.** Read the vendor's current documentation for that version. For
-   each feature in `references/checklist.md`, answer the questions under "Find out".
-3. **Shared formats.** For each feature, find out whether a cross-harness format
-   exists today and whether this harness reads it natively.
-4. **New features.** List what else this harness lets a project configure that the
-   checklist does not mention. Each one is a feature to evaluate with the same
-   rules.
+From the harness's current documentation and the installed version, answer what
+`references/checklist.md` asks about each feature, and find out whether a
+cross-harness format exists for it today. Also find out what else the harness lets
+a project configure that the checklist does not mention; each of those is a
+feature to evaluate with the same rules.
 
-Keep the source of every fact: the URL, and the version or date. They go in the
-report, so that the user can check them.
-
-If you cannot reach the documentation, say so and mark the affected items unknown.
-Do not fill the gap from memory.
+Keep the source of every fact, so that you can show it when the user asks. If you
+cannot reach the documentation, say so. Do not fill the gap from memory.
 
 ## Step 4: evaluate the drift
 
@@ -122,27 +116,12 @@ Read `.agents/harness-exceptions.md` if it exists, then go through
 `references/checklist.md` feature by feature. For each one, compare three things:
 what the rules ask, what the harness supports today, and what the repository does.
 
-Give each feature one status. The statuses are for your own evaluation; the
-message to the user comes in step 5.
-
-| Status | Use it when |
-| --- | --- |
-| pass | The rules hold. |
-| gap | The rules do not hold. |
-| outdated | A workaround is in place that the harness no longer needs. |
-| accepted | The rules do not hold, and the exceptions file lists it. |
-| unsupported | The harness has no way to do this today. |
-| unknown | You could not determine it. |
-
 Where another harness is configured in the repository, find out what is true today
 for that one too, and compare what each would do. The formats differ, so compare
 behavior, not files.
 
-Check the harness that actually runs. A harness may run another vendor's model
-through its own runtime and ignore that vendor's configuration files.
-
-Report "unknown" when you cannot tell. A wrong "pass" hides a gap, and the user
-will not look there again.
+When you cannot tell whether a rule holds, say that it could not be checked. Do not
+count it as fine: a wrong pass hides a gap, and the user will not look there again.
 
 ## Step 5: report and propose
 
@@ -166,19 +145,12 @@ List only the features that need attention. A feature that passes is counted, no
 described.
 
 Everything else stays out of this message: what you read, how the harness works,
-file formats, the sources, the detail behind each status, and the features that
+file formats, the sources, the detail behind each finding, and the features that
 are fine. If the harness offers something the standard does not cover yet, say so
 in one line.
 
 End by saying, in one line, that you can show the evidence and the sources behind
 any row. Give those only when asked.
-
-When you choose a fix, prefer, in this order:
-
-1. what the harness supports natively today;
-2. a shared format, with a link where the harness does not read it;
-3. a copy in the harness's own format;
-4. a row in `.agents/harness-exceptions.md`, when the harness cannot do it.
 
 ## Step 6: apply
 

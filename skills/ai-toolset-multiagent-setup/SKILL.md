@@ -150,23 +150,19 @@ Apply only what the user approves.
 
 ## Step 6: apply
 
-Write each definition in each harness's own location and format. Where two
-harnesses read the same format, use one file and a relative link; otherwise write a
-copy for each.
+Write each definition in each harness's own location and format.
 
 Keep to these limits:
 
 - Do not delete content. Move it, and say where it went.
 - Do not create, edit or remove a user-level or machine-level file unless the user
   approves that specific file.
-- Follow the repository's own rules for branches, commits and pull requests. If it
-  has none, leave the changes uncommitted and say so.
+- Follow the repository's own rules for branches, commits and pull requests.
 
 ## Step 7: check
 
-Confirm that the harness sees each agent with the model you intended. Reading the
-configuration back is free. Launching each agent once on a trivial task proves it,
-but it spends tokens, so offer it and wait for the user's answer.
+Confirm that the harness sees each agent with the model you intended. Ask the user
+before any check that spends tokens.
 
 Then tell the user, in a few lines, what was written and where.
 
