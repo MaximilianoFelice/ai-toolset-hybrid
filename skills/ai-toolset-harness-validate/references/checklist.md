@@ -63,26 +63,20 @@ Drift to look for:
 
 Find out:
 - Where do agent definitions live, and in what format?
-- Which model does an agent get when none is set?
-- Can the launching agent override the model, and can that be prevented?
-- How does the harness restrict which agents may be launched, and how deep?
-- Which limits can it set per agent?
+- Which agents does the harness provide by itself, and how do they behave when the
+  project configures nothing?
 - Is there a shared definition format today?
 
 The rules ask:
-- Every agent that can be launched has an explicit model, the built-in ones
-  included.
-- The agents a session may launch are a declared list.
-- The depth of delegation is set explicitly.
-- A definition describes a kind of work and the engine that runs it. Roles and
-  tasks belong in skills and in the prompt the launching agent writes.
 - Without a shared format, each harness has its own copy, in its own folder.
+- Every harness configured in the repository offers the same set of agents, and
+  each agent behaves alike in all of them.
 
 Drift to look for:
-- An agent that silently takes the model of the session that launched it.
 - Definitions kept in a folder that another harness reads with another format.
-- Two harnesses offering different sets of agents, or the same agent on engines
-  that are not equivalent.
+- An agent one harness has and another lacks.
+- The same agent behaving differently in two harnesses, through a different
+  default or a different setting.
 
 ## 5. Permissions and sandboxing
 
@@ -130,26 +124,29 @@ Drift to look for:
 
 Find out:
 - Which tests, lint rules and CI jobs does the repository have?
+- Does any of them run only through one harness?
 
 The rules ask:
-- Anything that must always hold is a check. Instructions are advice to the model;
-  a failing check is a fact.
-- Checks run without a harness.
+- Checks belong to the repository and run the same whichever harness made the
+  change.
+- A rule that one harness enforces through a hook is also a check.
 
 Drift to look for:
-- A rule worded as "always" or "never" in the instructions with no check behind it.
+- A rule that holds only when one harness runs.
 
 ## 9. User-level and machine-level configuration
 
 Find out:
-- Which user-level and machine-level locations does the harness read today?
+- Which user-level and machine-level locations does the harness read today, and
+  what is in them?
 
 The rules ask:
-- Nothing there changes how this project behaves.
+- What is there is part of how the harness behaves, so it is compared like the
+  rest: what one harness gets from there, the others get too.
 
 Drift to look for:
-- Instructions, skills, agent definitions, tool servers or plugins at user level
-  that a teammate would not have.
+- Instructions, skills, agent definitions, tool servers or plugins that one harness
+  loads from user level and another does not.
 
 Never create, edit or remove a file outside the repository without the user's
 approval for that file.
@@ -157,13 +154,14 @@ approval for that file.
 ## 10. Environment configuration
 
 Find out:
-- Is an application above the harness in use, and what does it configure?
+- Is an application above the harnesses in use, and what does it configure for
+  each one?
 
 The rules ask:
-- It holds no model choice, delegation rule or instruction for this project.
+- It configures each harness alike.
 
 Drift to look for:
-- Project behavior that exists only in the environment's settings.
+- A setting the environment applies to one harness and not to another.
 
 ## 11. Anything else the harness offers
 

@@ -88,13 +88,13 @@ every run.
 | 1 | Instructions | Shared: `AGENTS.md`, other file names link to it |
 | 2 | Skills | Shared: `.agents/skills/`, other folders link to it |
 | 3 | MCP servers | Translated: the same list, registered in each harness's file |
-| 4 | Subagents | Replicated: one copy per harness, each with an explicit model |
+| 4 | Subagents | Replicated: one copy per harness, behaving alike |
 | 5 | Permissions and sandboxing | Replicated: one intent in `AGENTS.md`, encoded per harness |
 | 6 | Hooks | Replicated: one script, registered per harness |
 | 7 | Plugins | Harness-only: recorded as an accepted difference |
 | 8 | Checks | Owned by the repository: tests, linting, CI |
-| 9 | User-level configuration | Holds no project behavior |
-| 10 | Environment configuration | Holds no project behavior |
+| 9 | User-level configuration | Compared like the rest |
+| 10 | Environment configuration | Configures each harness alike |
 
 Differences a harness cannot avoid are recorded in `.agents/harness-exceptions.md`
 in the validated repository. The skill reports those as accepted.

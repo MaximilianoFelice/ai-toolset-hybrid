@@ -1,6 +1,6 @@
 ---
 name: ai-toolset-harness-validate
-description: Validate that a repository's AI coding harness setup follows the hybrid AI toolset standard, feature by feature (instructions, skills, MCP servers, subagents, permissions, hooks, plugins, checks, user-level configuration), by researching what the harness supports today, and propose fixes that follow the standard. Use this whenever the user asks to validate, audit, check or set up a harness such as OpenCode, Claude Code, Codex, Cursor or Gemini CLI, to add a new harness to a project, to make a repository work with several harnesses, or to check that subagents do not inherit an expensive model, even if they do not mention the standard by name.
+description: Validate that a repository's AI coding harness setup follows the hybrid AI toolset standard, feature by feature (instructions, skills, MCP servers, subagents, permissions, hooks, plugins, checks, user-level configuration), by researching what the harness supports today, and propose fixes that follow the standard. Use this whenever the user asks to validate, audit, check or set up a harness such as OpenCode, Claude Code, Codex, Cursor or Gemini CLI, to add a new harness to a project, or to make a repository work with several harnesses and behave the same in each, even if they do not mention the standard by name.
 ---
 
 # Validate a harness against the hybrid AI toolset standard
@@ -32,12 +32,6 @@ These are stable. Everything else is found at run time.
    that it behaves like the others.
 3. **A difference is fixed, or recorded with its reason.** Accepted differences are
    listed in `.agents/harness-exceptions.md` in the repository.
-4. **Configuration lives in the repository.** User-level and machine-level
-   configuration holds no project behavior. Caches, shared binaries and credentials
-   are the exceptions.
-5. **Several agents and several models are resolved inside the harness.** Which
-   agents can be launched, and on which model each runs, is declared in the
-   harness's project configuration. Nothing gets a model by accident.
 
 The shared formats the standard knows of are `AGENTS.md` for instructions and
 `SKILL.md` under `.agents/skills/` for skills. That list is a snapshot: confirm it,
