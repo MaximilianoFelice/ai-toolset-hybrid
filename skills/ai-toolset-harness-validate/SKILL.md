@@ -50,21 +50,30 @@ If they did not, suggest one and ask them to confirm:
 If several are configured, ask whether to validate one or all, and validate them
 one after another.
 
-## Step 2: say what you will do, and wait
+## Step 2: introduce the work, and wait
 
-Before reading documentation or looking at the repository, tell the user your plan
-in a few lines:
+The user may be seeing this skill for the first time. Before you read anything
+else, tell them where they are and what is about to happen. Write it for someone
+who does not know the skill, the harness's internals or your vocabulary:
 
-- which harness, or harnesses, you will validate;
-- what you will read: the vendor's documentation, the repository, and which
-  locations outside it;
-- which features you will cover, and any you will leave out;
-- that this part only reads, and that fixes come later, each one for their
-  approval.
+1. **What this is for**, in one or two plain sentences: what the validation checks
+   and what they will have at the end.
+2. **How it will go**, as a short list of stages in the order they happen, each in
+   everyday words. Say that the first stages only read, and that any change comes
+   later, one by one, for their approval.
+3. **What you need from them now**: the few things only they can answer, such as
+   which harness to validate.
 
-Then wait. Go on once the user confirms, and take in any correction they make to
-the plan. The plan is cheap to change now and expensive to change after the work
-is done.
+Keep three things out of this message, because the user has no context for them
+yet:
+
+- Findings, problems or conflicts. You have not done the work; they belong in the
+  report, where you can explain them.
+- References the user would have to look up, such as rule numbers, file internals
+  or terms from this skill.
+- Decisions. This message explains and asks; it does not conclude.
+
+Then wait. Go on once the user confirms, and take in any correction they make.
 
 ## Step 3: find out what is true today
 
