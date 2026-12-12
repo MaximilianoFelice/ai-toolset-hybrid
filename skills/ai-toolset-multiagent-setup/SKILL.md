@@ -102,23 +102,36 @@ and say that the proposal has no usage evidence behind it.
 
 ## Step 5: propose
 
-Propose the agents the project should have. For each one, give:
+The user is setting something up, not reading an audit. Give them a proposal they
+can decide on in under a minute. Use this shape:
 
-- its name and description: the role, written for the agent that will choose;
-- its model, and why that one suits the role.
+```markdown
+# Proposed agents
 
-Explain the proposal as a whole first, in plain words, and then the agents one by
-one. Give the reasons from what you found in the project, so that the user can
-judge them.
+<One or two plain sentences: what this changes for them.>
 
-Say what you do not know. Whether a cheaper model does a given kind of work well
-enough is usually something to try, not something to assert; suggest how to try it.
+| Agent | Role | Model |
+| --- | --- | --- |
+| <name> | <the work it suits> | <model> |
 
-If you saw something else that affects how well this will work, in the project or
-in the harness, mention it as a suggestion with its reason. Keep it apart from the
-proposal, and leave the choice to the user.
+<Only if something would stop this from working: one line each, with what you
+would do about it.>
 
-Then ask what to apply. Apply only what the user approves.
+Apply it as it is, or change something?
+```
+
+Everything else you learned stays out of this message. That includes what you
+read, how each harness works, formats and file locations, usage figures, things
+you are unsure of that do not change the decision, and improvements nobody asked
+for. You did that work to get the proposal right, not to report it.
+
+Add a line of reasoning for an agent only where the choice is not obvious from its
+role.
+
+End by saying, in one line, that you can show the evidence or the details behind
+any row if they want them. Give those only when asked.
+
+Apply only what the user approves.
 
 ## Step 6: apply
 
@@ -140,7 +153,7 @@ Confirm that the harness sees each agent with the model you intended. Reading th
 configuration back is free. Launching each agent once on a trivial task proves it,
 but it spends tokens, so offer it and wait for the user's answer.
 
-Then tell the user what was written and where.
+Then tell the user, in a few lines, what was written and where.
 
 To check that every harness offers the same agents and that they behave alike, the
 `ai-toolset-harness-validate` skill covers it.
