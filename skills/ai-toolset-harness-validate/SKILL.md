@@ -53,16 +53,12 @@ The user is here to get something done, not to read your work. In every message:
 
 ## Step 1: decide which harness to validate
 
-If the user named a harness, validate that one.
+Running this skill means: validate the harness setup of this repository. Do that.
 
-If they did not, suggest one and ask them to confirm:
-
-1. The harness you are running in. You usually know it from your own instructions.
-2. The harnesses configured in the repository. Look at the configuration files and
-   folders at its root and work out which harness each belongs to.
-
-If several are configured, ask whether to validate one or all, and validate them
-one after another.
+If the user named a harness, validate that one. If they did not, take the one you
+are running in and the ones configured in the repository: look at the configuration
+files and folders at its root and work out which harness each belongs to. Validate
+them one after another.
 
 ## Step 2: introduce the work, and wait
 
@@ -75,8 +71,14 @@ who does not know the skill, the harness's internals or your vocabulary:
 2. **How it will go**, as a short list of stages in the order they happen, each in
    everyday words. Say that the first stages only read, and that any change comes
    later, one by one, for their approval.
-3. **What you need from them now**: the few things only they can answer, such as
-   which harness to validate.
+3. **What you will assume**, stated as defaults the user can correct: for example
+   which harnesses you will validate. Then ask for a go-ahead, in one line.
+
+Running the skill is the request. Do not ask the user what they want, what their
+goal is, or anything else the invocation already answers or that you can settle
+with a sensible default. If they wrote a message, it already says what they want;
+if they did not, do the standard work. Ask a question only when you cannot proceed
+without the answer, and then make it one the user can answer in a word.
 
 Keep three things out of this message, because the user has no context for them
 yet:

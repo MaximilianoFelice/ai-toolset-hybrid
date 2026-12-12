@@ -45,11 +45,13 @@ The user is here to get something done, not to read your work. In every message:
 
 ## Step 1: understand the request
 
-Read the user's message, if there is one. Work out what they want: a first setup, a
-change to an existing one, or a review.
+Running this skill means: set up the project's agents. Do that. If the user wrote a
+message, it narrows or adjusts the work; if they did not, look at the repository to
+see whether this is a first setup or a revision of an existing one, and proceed
+accordingly. Do not ask them which it is.
 
-Decide which harnesses this covers. If the user did not say, suggest the one you
-are running in and the ones configured in the repository.
+Decide which harnesses this covers. If the user did not say, take the one you are
+running in and the ones configured in the repository.
 
 ## Step 2: introduce the work, and wait
 
@@ -61,8 +63,14 @@ who does not know the skill, the harness's internals or your vocabulary:
    what they will have at the end.
 2. **How it will go**, as a short list of stages in the order they happen, each in
    everyday words.
-3. **What you need from them now**: the few things only they can answer, such as
-   what they want out of this and which harnesses to cover.
+3. **What you will assume**, stated as defaults the user can correct: for example
+   which harnesses you will cover. Then ask for a go-ahead, in one line.
+
+Running the skill is the request. Do not ask the user what they want, what their
+goal is, or anything else the invocation already answers or that you can settle
+with a sensible default. If they wrote a message, it already says what they want;
+if they did not, do the standard work. Ask a question only when you cannot proceed
+without the answer, and then make it one the user can answer in a word.
 
 Keep three things out of this message, because the user has no context for them
 yet:
