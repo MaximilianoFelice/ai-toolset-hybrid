@@ -1,99 +1,145 @@
 ---
 name: ai-toolset-harness-validate
-description: Validate that a repository's AI coding harness setup follows the hybrid AI toolset standard, feature by feature (instructions, skills, MCP servers, subagents, permissions, hooks, plugins, checks, user-level configuration), and propose fixes that follow the standard. Use this whenever the user asks to validate, audit, check or set up a harness such as OpenCode, Claude Code, Codex, Cursor or Gemini CLI, to add a new harness to a project, to make a repository work with several harnesses, or to check that subagents do not inherit an expensive model, even if they do not mention the standard by name.
+description: Validate that a repository's AI coding harness setup follows the hybrid AI toolset standard, feature by feature (instructions, skills, MCP servers, subagents, permissions, hooks, plugins, checks, user-level configuration), by researching what the harness supports today, and propose fixes that follow the standard. Use this whenever the user asks to validate, audit, check or set up a harness such as OpenCode, Claude Code, Codex, Cursor or Gemini CLI, to add a new harness to a project, to make a repository work with several harnesses, or to check that subagents do not inherit an expensive model, even if they do not mention the standard by name.
 ---
 
 # Validate a harness against the hybrid AI toolset standard
 
 A repository that follows the standard behaves the same whichever harness works in
-it. This skill checks one harness at a time against that standard, reports what
-holds and what does not, and offers fixes the user can accept or refuse.
+it. This skill checks one harness at a time, reports the drift, and offers fixes
+the user can accept or refuse.
 
-The standard is in `docs/standard.md` of the `ai-toolset-hybrid` repository. This
-skill carries what it needs in two files:
+## This skill carries rules and a method, not facts
 
-- `references/checklist.md`: the items to check, one section per feature. Read it
-  before step 2.
-- `references/harnesses.md`: where each known harness reads each feature. Read the
-  section for the harness under review.
+Harnesses change every few weeks. A path, a default or a missing feature that was
+true last month may be false today. So this skill tells you nothing about any
+particular harness. You find that out each time you run, from the harness's current
+documentation and from what is installed.
+
+Treat what you remember about a harness as a guess, including what you learned in
+training. Check it before you judge. If a harness gained native support for
+something, the right answer today is to use it, and yesterday's workaround is now
+drift.
+
+## The rules
+
+These are stable. Everything else is found at run time.
+
+1. **Shared where a shared format exists.** One source in the repository. A harness
+   that reads the shared format natively needs nothing more. A harness that does
+   not reaches it through a link from the location it does read, never a copy.
+2. **Replicated where none exists.** Each harness is configured in its own format so
+   that it behaves like the others.
+3. **A difference is fixed, or recorded with its reason.** Accepted differences are
+   listed in `.agents/harness-exceptions.md` in the repository.
+4. **Configuration lives in the repository.** User-level and machine-level
+   configuration holds no project behavior. Caches, shared binaries and credentials
+   are the exceptions.
+5. **Several agents and several models are resolved inside the harness.** Which
+   agents can be launched, and on which model each runs, is declared in the
+   harness's project configuration. Nothing gets a model by accident.
+
+The shared formats the standard knows of are `AGENTS.md` for instructions and
+`SKILL.md` under `.agents/skills/` for skills. That list is a snapshot: confirm it,
+and look for features that have gained a shared format since.
 
 ## Step 1: decide which harness to validate
 
 If the user named a harness, validate that one.
 
-If they did not, suggest one and ask them to confirm before going on:
+If they did not, suggest one and ask them to confirm:
 
 1. The harness you are running in. You usually know it from your own instructions.
-2. The harnesses configured in the repository. The marker table in
-   `references/harnesses.md` shows how to recognize them.
+2. The harnesses configured in the repository. Look at the configuration files and
+   folders at its root and work out which harness each belongs to.
 
-Say what you found and what you suggest, in one or two lines. If several harnesses
-are configured, ask whether to validate one or all of them, and validate them one
-after another, never mixed in one pass.
+If several are configured, ask whether to validate one or all, and validate them
+one after another.
 
-A harness that is not in `references/harnesses.md` can still be validated. Look up
-in its current documentation where it reads each feature, at project scope and at
-user scope, and tell the user which paths you took from the documentation.
+## Step 2: find out what is true today
 
-## Step 2: walk the checklist
+Do this before looking at the repository, so that you judge it against the present
+and not against memory.
+
+1. **Version.** Find the installed version of the harness, if it is installed.
+2. **Documentation.** Read the vendor's current documentation for that version. For
+   each feature in `references/checklist.md`, answer the questions under "Find out".
+3. **Shared formats.** For each feature, find out whether a cross-harness format
+   exists today and whether this harness reads it natively.
+4. **New features.** List what else this harness lets a project configure that the
+   checklist does not mention. Each one is a feature to evaluate with the same
+   rules.
+
+Keep the source of every fact: the URL, and the version or date. They go in the
+report, so that the user can check them.
+
+If you cannot reach the documentation, say so and mark the affected items unknown.
+Do not fill the gap from memory.
+
+## Step 3: evaluate the drift
 
 This step only reads. Change nothing yet.
 
-1. Read `.agents/harness-exceptions.md` if it exists. A difference listed there is
-   accepted, not a gap.
-2. Go through `references/checklist.md` feature by feature, in order. For each
-   feature, find where this harness reads it, then check each item.
-3. Give every item one status: pass, gap, accepted, unsupported or unknown. Name
-   the file or setting that shows it.
-4. Where an item compares harnesses and another one is configured in the
-   repository, compare what each would do, not whether the files look alike. Two
-   harnesses never share a format for these features, so equal behavior is the
-   target.
+Read `.agents/harness-exceptions.md` if it exists, then go through
+`references/checklist.md` feature by feature. For each one, compare three things:
+what the rules ask, what the harness supports today, and what the repository does.
+
+Give each feature one status:
+
+| Status | Use it when |
+| --- | --- |
+| pass | The rules hold. |
+| gap | The rules do not hold. |
+| outdated | A workaround is in place that the harness no longer needs. |
+| accepted | The rules do not hold, and the exceptions file lists it. |
+| unsupported | The harness has no way to do this today. |
+| unknown | You could not determine it. |
+
+Where another harness is configured in the repository, find out what is true today
+for that one too, and compare what each would do. The formats differ, so compare
+behavior, not files.
+
+Check the harness that actually runs. A harness may run another vendor's model
+through its own runtime and ignore that vendor's configuration files.
 
 Report "unknown" when you cannot tell. A wrong "pass" hides a gap, and the user
 will not look there again.
 
-Check the harness that actually runs. Some harnesses run another vendor's model
-through their own runtime and then ignore that vendor's configuration files; the
-notes in `references/harnesses.md` say when.
-
-Read only what an item needs. Configuration files are small; do not load large
-files or whole folders to answer a yes-or-no question.
-
-## Step 3: report
-
-Use this structure, and keep it short enough to read in one screen per harness:
+## Step 4: report
 
 ```markdown
-# Harness validation: <harness> in <repository>
+# Harness validation: <harness> <version> in <repository>
 
-Result: <n> pass, <n> gaps, <n> accepted, <n> unsupported, <n> unknown.
+Result: <n> pass, <n> gaps, <n> outdated, <n> accepted, <n> unsupported, <n> unknown.
 
 | Feature | Status | Evidence |
 | --- | --- | --- |
-| 1. Instructions | pass | `CLAUDE.md` links to `AGENTS.md` |
-| 4. Subagents | gap | `general` has no model: it inherits the session's |
+| <feature> | <status> | <file or setting in the repository> |
 
-## Gaps
-One line per gap: what is wrong and what it causes.
+## Gaps and outdated workarounds
+One line each: what is wrong and what it causes.
 
-## Unknown
-One line per item: what you would need to decide it.
+## Not in the standard yet
+Features this harness offers that the checklist does not cover, and how the rules
+apply to each.
+
+## Sources
+The documentation pages read, with version or date.
 ```
 
-List a feature once, with its worst item. Put the detail of each gap below the
-table.
+## Step 5: propose fixes
 
-## Step 4: propose fixes
+For each gap and each outdated workaround, propose a fix that follows the rules.
+Prefer, in this order:
 
-For each gap, propose a fix that follows the standard. The "Typical fix" line under
-each feature in the checklist is the starting point. For each proposal, say:
+1. what the harness supports natively today;
+2. a shared format, with a link where the harness does not read it;
+3. a copy in the harness's own format;
+4. a row in `.agents/harness-exceptions.md`, when the harness cannot do it.
 
-- which files it creates, changes or moves;
-- what will behave differently afterwards;
-- which rule of the standard it satisfies.
-
-Then ask which ones to apply. Apply only those the user approves.
+For each proposal, say which files it creates, changes or moves, what will behave
+differently, and which rule it satisfies. Then ask which ones to apply, and apply
+only those.
 
 Keep to these limits, because each protects something the user cannot easily get
 back:
@@ -102,9 +148,11 @@ back:
 - Do not create, edit or remove a user-level or machine-level file unless the user
   approves that specific file. Those files affect every other project.
 - Make links relative, so that they survive a clone to another path.
-- For an "unsupported" item, propose a row in `.agents/harness-exceptions.md` with
-  the reason, not a workaround that only one harness could run.
 - Follow the repository's own rules for branches, commits and pull requests. If it
   has none, leave the changes uncommitted and say so.
 
-After applying fixes, check the affected features again and report the new status.
+After applying fixes, evaluate the affected features again and report the new
+status.
+
+If you found a feature or a shared format that the standard does not know of, tell
+the user, so that the standard can be updated.

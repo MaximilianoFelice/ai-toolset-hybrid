@@ -41,6 +41,19 @@ Two more rules come from the same philosophy and apply to every feature:
   work between agents, and choosing a model for each, is configured in the harness
   and not in the environment above it.
 
+## What is stable and what is not
+
+The rules are meant to last. What each harness supports is not: a feature with no
+shared format today may gain one, and a harness may start reading a shared location
+it used to ignore.
+
+So this document names the shared formats known when it was written, and the
+categories below describe that moment. A feature moves to "shared" as soon as a
+shared format exists for it and the harnesses in use read it. The validation skill
+does not rely on this snapshot: each time it runs, it finds out what the harness
+supports from its current documentation, and reports a workaround that is no longer
+needed as drift.
+
 ## How features differ
 
 Not every feature can be shared in the same way. Each one falls into one of these
@@ -85,11 +98,12 @@ holds for it in this repository.
 
 ### 4. Subagents (replicated)
 
-- Agent definitions live in the harness's own project folder, in its own format.
-  They are not kept in a shared folder, because the format is not shared.
-- Every agent that can be launched has an explicit model. In every harness checked
-  so far, an agent with no model runs on the model of the session that launched it,
-  so an expensive lead silently produces expensive workers.
+- While agent definitions have no shared format, each harness keeps its own copy,
+  in its own project folder and format. A shared folder would hold files that only
+  one harness can read correctly.
+- Every agent that can be launched has an explicit model. Where a harness gives an
+  agent with no model the model of the session that launched it, an expensive lead
+  silently produces expensive workers.
 - The agents a session may launch are a declared list. Anything outside the list is
   denied where the harness supports it.
 - How deep agents may launch other agents is set explicitly.
@@ -141,10 +155,12 @@ They are recorded in `.agents/harness-exceptions.md`, one row each:
 ```markdown
 | Feature | Harness | Difference | Reason | Date |
 | --- | --- | --- | --- | --- |
-| Hooks | OpenCode | The pre-commit rule runs only as a CI check | The harness has no declarative hooks, only plugins written in code | 2026-12-12 |
+| Hooks | `<harness>` | The pre-commit rule runs only as a CI check | The harness has no way to register a hook | `<date>` |
 ```
 
-A difference listed there is accepted. A difference not listed is a gap.
+A difference listed there is accepted. A difference not listed is a gap. A row
+stops being valid when the harness gains the missing feature, which is why each row
+carries a date.
 
 ## What this standard does not cover
 

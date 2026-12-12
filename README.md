@@ -65,12 +65,23 @@ off.
 
 1. **Chooses the harness.** It uses the one you name. Without a name, it suggests
    one from the environment and asks you to confirm.
-2. **Walks the checklist.** Feature by feature, it reports pass, gap, accepted,
-   unsupported or unknown, with the file that shows it. This step only reads.
-3. **Proposes fixes.** One per gap, each following the standard. It applies only
-   the ones you approve.
+2. **Finds out what is true today.** It reads the harness's current documentation
+   for the installed version: what it supports, where it reads each thing, and
+   which shared formats it now reads natively.
+3. **Evaluates the drift.** Feature by feature, it reports pass, gap, outdated,
+   accepted, unsupported or unknown, with the file that shows it and the sources it
+   read. This step only reads.
+4. **Proposes fixes.** One per gap, each following the standard, preferring what
+   the harness supports natively. It applies only the ones you approve.
+
+The skill carries the rules and the method, and no facts about any harness. When a
+harness gains a feature, the next run finds it; a workaround that is no longer
+needed is reported as outdated.
 
 ## What it checks
+
+The table describes the shared formats known today. The skill checks it again on
+every run.
 
 | # | Feature | How it is kept equal between harnesses |
 | --- | --- | --- |
@@ -94,6 +105,5 @@ in the validated repository. The skill reports those as accepted.
 docs/standard.md                              The standard
 skills/ai-toolset-harness-validate/
   SKILL.md                                    The skill
-  references/checklist.md                     What to check, per feature
-  references/harnesses.md                     Where each harness reads each feature
+  references/checklist.md                     What to find out and evaluate, per feature
 ```
