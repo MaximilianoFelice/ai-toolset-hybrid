@@ -26,7 +26,8 @@ checks one harness at a time against it.
 | `ai-toolset-multiagent-setup` | Studies the project and proposes which agents it should delegate to, and on which model each runs |
 
 Both carry rules and a method, and no facts about any harness or model. They find
-those out each time they run.
+those out each time they run. Both tell you what they are about to do and wait for
+your go before they start, and neither changes a file without your approval.
 
 ## Run a skill
 
@@ -79,13 +80,15 @@ off.
 
 1. **Chooses the harness.** It uses the one you name. Without a name, it suggests
    one from the environment and asks you to confirm.
-2. **Finds out what is true today.** It reads the harness's current documentation
+2. **Tells you its plan and waits.** What it will validate and what it will read.
+   It goes on once you confirm or correct it.
+3. **Finds out what is true today.** It reads the harness's current documentation
    for the installed version: what it supports, where it reads each thing, and
    which shared formats it now reads natively.
-3. **Evaluates the drift.** Feature by feature, it reports pass, gap, outdated,
+4. **Evaluates the drift.** Feature by feature, it reports pass, gap, outdated,
    accepted, unsupported or unknown, with the file that shows it and the sources it
    read. This step only reads.
-4. **Proposes fixes.** One per gap, each following the standard, preferring what
+5. **Proposes fixes.** One per gap, each following the standard, preferring what
    the harness supports natively. It applies only the ones you approve.
 
 The skill carries the rules and the method, and no facts about any harness. When a

@@ -42,7 +42,24 @@ change to an existing one, or a review.
 Decide which harnesses this covers. If the user did not say, suggest the one you
 are running in and the ones configured in the repository, and ask them to confirm.
 
-## Step 2: find out what is true today
+## Step 2: say what you will do, and wait
+
+Before reading documentation or studying the project, tell the user your plan in a
+few lines:
+
+- what you understood they want;
+- which harnesses you will cover;
+- what you will read: the vendor's documentation, the project's instructions,
+  skills and agent definitions, and whether you would like to look at the record
+  of past sessions;
+- that you will come back with a proposal, and write nothing until they approve
+  it.
+
+Then wait. Go on once the user confirms, and take in any correction they make to
+the plan. The plan is cheap to change now and expensive to change after the work
+is done.
+
+## Step 3: find out what is true today
 
 For each harness, from its current documentation and the installed version:
 
@@ -61,7 +78,7 @@ how each harness names them.
 Keep the source of every fact. If you cannot determine something, say so; do not
 fill it in from memory.
 
-## Step 3: study the project
+## Step 4: study the project
 
 Read what the project already says about its work:
 
@@ -87,7 +104,7 @@ repository, and it can be large, so handle it with care:
 If the user declines, or the harness keeps no record, work from the project alone
 and say that the proposal has no usage evidence behind it.
 
-## Step 4: propose
+## Step 5: propose
 
 Propose the agents the project should have. For each one:
 
@@ -113,7 +130,7 @@ the user could resolve it. Leave the choice to them.
 
 Then ask what to apply. Apply only what the user approves.
 
-## Step 5: apply
+## Step 6: apply
 
 Write each definition in each harness's own location and format. Where two
 harnesses read the same format, use one file and a relative link; otherwise write a
@@ -127,7 +144,7 @@ Keep to these limits:
 - Follow the repository's own rules for branches, commits and pull requests. If it
   has none, leave the changes uncommitted and say so.
 
-## Step 6: check
+## Step 7: check
 
 Confirm that the harness sees each agent with the engine you intended. Reading the
 configuration back is free. Launching each agent once on a trivial task proves it,

@@ -50,7 +50,23 @@ If they did not, suggest one and ask them to confirm:
 If several are configured, ask whether to validate one or all, and validate them
 one after another.
 
-## Step 2: find out what is true today
+## Step 2: say what you will do, and wait
+
+Before reading documentation or looking at the repository, tell the user your plan
+in a few lines:
+
+- which harness, or harnesses, you will validate;
+- what you will read: the vendor's documentation, the repository, and which
+  locations outside it;
+- which features you will cover, and any you will leave out;
+- that this part only reads, and that fixes come later, each one for their
+  approval.
+
+Then wait. Go on once the user confirms, and take in any correction they make to
+the plan. The plan is cheap to change now and expensive to change after the work
+is done.
+
+## Step 3: find out what is true today
 
 Do this before looking at the repository, so that you judge it against the present
 and not against memory.
@@ -70,7 +86,7 @@ report, so that the user can check them.
 If you cannot reach the documentation, say so and mark the affected items unknown.
 Do not fill the gap from memory.
 
-## Step 3: evaluate the drift
+## Step 4: evaluate the drift
 
 This step only reads. Change nothing yet.
 
@@ -99,7 +115,7 @@ through its own runtime and ignore that vendor's configuration files.
 Report "unknown" when you cannot tell. A wrong "pass" hides a gap, and the user
 will not look there again.
 
-## Step 4: report
+## Step 5: report
 
 ```markdown
 # Harness validation: <harness> <version> in <repository>
@@ -121,7 +137,7 @@ apply to each.
 The documentation pages read, with version or date.
 ```
 
-## Step 5: propose fixes
+## Step 6: propose fixes
 
 For each gap and each outdated workaround, propose a fix that follows the rules.
 Prefer, in this order:

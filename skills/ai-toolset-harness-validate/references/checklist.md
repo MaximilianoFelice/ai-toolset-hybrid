@@ -1,7 +1,7 @@
 # Features to evaluate
 
 One section per feature. Nothing here names a harness or states what one supports:
-you find that out at run time (step 2 of the skill).
+you find that out at run time (step 3 of the skill).
 
 Each section has three parts:
 
