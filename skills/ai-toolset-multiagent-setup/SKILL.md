@@ -27,7 +27,8 @@ learned in training. Check it before you rely on it.
    hand work to.
 2. **Each harness keeps the definitions in its own location and format.** Formats
    are not shared between harnesses, so each one gets its own copy.
-3. **Every harness offers the same agents, and they behave alike.**
+3. **Every harness offers the same agents, by name and role. The model is chosen
+   per harness**, from all the models that harness can run, of any provider.
 
 ## Talking to the user
 
@@ -125,9 +126,9 @@ can decide on in under a minute. Use this shape:
 
 <One or two plain sentences: what this changes for them.>
 
-| Agent | Role | Model |
-| --- | --- | --- |
-| <name> | <the work it suits> | <model> |
+| Agent | Role | Model in <harness> | Model in <harness> |
+| --- | --- | --- | --- |
+| <name> | <the work it suits> | <model> | <model> |
 
 <Only if something would stop this from working: one line each, with what you
 would do about it.>
@@ -139,6 +140,9 @@ Everything else you learned stays out of this message. That includes what you
 read, how each harness works, formats and file locations, usage figures, things
 you are unsure of that do not change the decision, and improvements nobody asked
 for. You did that work to get the proposal right, not to report it.
+
+One model column per harness covered. Recommend for each harness on its own: the
+best choice in one is not limited by what another can run.
 
 Add a line of reasoning for an agent only where the choice is not obvious from its
 role.
@@ -166,5 +170,5 @@ before any check that spends tokens.
 
 Then tell the user, in a few lines, what was written and where.
 
-To check that every harness offers the same agents and that they behave alike, the
+To check that every harness offers the same agents, the
 `ai-toolset-harness-validate` skill covers it.
