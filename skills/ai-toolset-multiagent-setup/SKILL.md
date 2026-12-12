@@ -29,6 +29,20 @@ learned in training. Check it before you rely on it.
    are not shared between harnesses, so each one gets its own copy.
 3. **Every harness offers the same agents, and they behave alike.**
 
+## Talking to the user
+
+The user is here to get something done, not to read your work. In every message:
+
+- Lead with what they need in order to decide or to answer you.
+- Use plain words. No terms from this skill, and no references they would have to
+  look up.
+- Keep what you learned along the way out of the message unless it changes their
+  decision. You did that work to get the result right, not to report it.
+- Offer the detail in one line, and give it only when asked.
+- Do not volunteer improvements beyond what was asked. If something would stop the
+  work from succeeding, say it in one line with what you would do about it.
+- Ask only what unblocks the next step.
+
 ## Step 1: understand the request
 
 Read the user's message, if there is one. Work out what they want: a first setup, a

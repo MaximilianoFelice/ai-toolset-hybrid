@@ -37,6 +37,20 @@ The shared formats the standard knows of are `AGENTS.md` for instructions and
 `SKILL.md` under `.agents/skills/` for skills. That list is a snapshot: confirm it,
 and look for features that have gained a shared format since.
 
+## Talking to the user
+
+The user is here to get something done, not to read your work. In every message:
+
+- Lead with what they need in order to decide or to answer you.
+- Use plain words. No terms from this skill, and no references they would have to
+  look up.
+- Keep what you learned along the way out of the message unless it changes their
+  decision. You did that work to get the result right, not to report it.
+- Offer the detail in one line, and give it only when asked.
+- Do not volunteer improvements beyond what was asked. If something would stop the
+  work from succeeding, say it in one line with what you would do about it.
+- Ask only what unblocks the next step.
+
 ## Step 1: decide which harness to validate
 
 If the user named a harness, validate that one.
@@ -103,7 +117,8 @@ Read `.agents/harness-exceptions.md` if it exists, then go through
 `references/checklist.md` feature by feature. For each one, compare three things:
 what the rules ask, what the harness supports today, and what the repository does.
 
-Give each feature one status:
+Give each feature one status. The statuses are for your own evaluation; the
+message to the user comes in step 5.
 
 | Status | Use it when |
 | --- | --- |
@@ -124,41 +139,46 @@ through its own runtime and ignore that vendor's configuration files.
 Report "unknown" when you cannot tell. A wrong "pass" hides a gap, and the user
 will not look there again.
 
-## Step 5: report
+## Step 5: report and propose
+
+The user wants to know what needs fixing and what you would do about it. Give them
+something they can decide on in under a minute. Use this shape:
 
 ```markdown
-# Harness validation: <harness> <version> in <repository>
+# <harness>: <n> of <total> features need attention
 
-Result: <n> pass, <n> gaps, <n> outdated, <n> accepted, <n> unsupported, <n> unknown.
-
-| Feature | Status | Evidence |
+| Feature | What is wrong | Proposed fix |
 | --- | --- | --- |
-| <feature> | <status> | <file or setting in the repository> |
+| <feature> | <one plain line> | <one plain line: what would change> |
 
-## Gaps and outdated workarounds
-One line each: what is wrong and what it causes.
+The other <n> are fine. <Only if something could not be checked: which, in one
+line.>
 
-## Not in the standard yet
-Features this harness offers that the checklist does not cover, and how the rules
-apply to each.
-
-## Sources
-The documentation pages read, with version or date.
+Which of these should I apply?
 ```
 
-## Step 6: propose fixes
+List only the features that need attention. A feature that passes is counted, not
+described.
 
-For each gap and each outdated workaround, propose a fix that follows the rules.
-Prefer, in this order:
+Everything else stays out of this message: what you read, how the harness works,
+file formats, the sources, the detail behind each status, and the features that
+are fine. If the harness offers something the standard does not cover yet, say so
+in one line.
+
+End by saying, in one line, that you can show the evidence and the sources behind
+any row. Give those only when asked.
+
+When you choose a fix, prefer, in this order:
 
 1. what the harness supports natively today;
 2. a shared format, with a link where the harness does not read it;
 3. a copy in the harness's own format;
 4. a row in `.agents/harness-exceptions.md`, when the harness cannot do it.
 
-For each proposal, say which files it creates, changes or moves, what will behave
-differently, and which rule it satisfies. Then ask which ones to apply, and apply
-only those.
+## Step 6: apply
+
+Apply only the fixes the user approves. Just before you do, name the files each one
+creates, changes or moves, in one line per fix.
 
 Keep to these limits, because each protects something the user cannot easily get
 back:
@@ -170,8 +190,5 @@ back:
 - Follow the repository's own rules for branches, commits and pull requests. If it
   has none, leave the changes uncommitted and say so.
 
-After applying fixes, evaluate the affected features again and report the new
-status.
-
-If you found a feature or a shared format that the standard does not know of, tell
-the user, so that the standard can be updated.
+Afterwards, evaluate the affected features again and tell the user, in a few lines,
+what changed and what is still open.

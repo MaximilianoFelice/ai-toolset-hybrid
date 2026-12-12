@@ -85,11 +85,10 @@ off.
 3. **Finds out what is true today.** It reads the harness's current documentation
    for the installed version: what it supports, where it reads each thing, and
    which shared formats it now reads natively.
-4. **Evaluates the drift.** Feature by feature, it reports pass, gap, outdated,
-   accepted, unsupported or unknown, with the file that shows it and the sources it
-   read. This step only reads.
-5. **Proposes fixes.** One per gap, each following the standard, preferring what
-   the harness supports natively. It applies only the ones you approve.
+4. **Evaluates the drift.** Feature by feature. This step only reads.
+5. **Reports and proposes.** A short table of what needs attention, with one fix
+   per row. The evidence and the sources are available on request.
+6. **Applies only the fixes you approve.**
 
 The skill carries the rules and the method, and no facts about any harness. When a
 harness gains a feature, the next run finds it; a workaround that is no longer

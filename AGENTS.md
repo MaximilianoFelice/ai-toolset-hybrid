@@ -14,3 +14,8 @@ that apply it (`skills/`).
   that a skill does not go stale when a harness or a model changes.
 - The checklist stays generic: it asks what to find out, it does not answer it.
 - Documents, skill text and commit messages are in English.
+- A skill does what was asked of it and nothing more. Do not add a requirement, a
+  check or a design decision that the request did not include.
+- A skill's messages to the user are short and in plain words: an introduction for
+  someone who has never seen it, then a result they can decide on in under a
+  minute. Detail is offered, and given only on request.
