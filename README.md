@@ -1,41 +1,99 @@
 # ai-toolset-hybrid
 
-A standard for setting up a repository so that several AI coding harnesses can work
-in it and behave the same way, and a skill that checks a repository against it.
+A standard for repositories that several AI coding harnesses work in, and a skill
+that checks a repository against it.
 
-Status: draft.
+> Status: draft 0.1.
 
-## What is here
+## Why
 
-- [`docs/standard.md`](docs/standard.md): the standard. Four rules and the features
-  they apply to.
-- [`skills/ai-toolset-harness-validate/`](skills/ai-toolset-harness-validate/): a
-  skill that validates one harness against the standard, feature by feature, and
-  proposes fixes.
+Harnesses such as OpenCode, Claude Code, Codex, Cursor and Gemini CLI share two file
+formats: `AGENTS.md` for instructions and `SKILL.md` for skills. Everything else
+(MCP servers, subagents, permissions, hooks, plugins) is configured differently in
+each one. A project set up for one harness behaves differently in the next, and
+nobody notices until it costs something.
 
-## Install the skill
+The [standard](docs/standard.md) says what must be shared, what must be replicated
+per harness, and how to record the differences that cannot be removed. The skill
+checks one harness at a time against it.
+
+## Run the validation
+
+### Without installing (recommended)
+
+```bash
+npx skills use MaximilianoFelice/ai-toolset-hybrid@ai-toolset-harness-validate
+```
+
+This downloads the skill to a temporary folder and prints a prompt. Give that prompt
+to your agent, with the harness you want to validate:
+
+```bash
+npx skills use MaximilianoFelice/ai-toolset-hybrid@ai-toolset-harness-validate | claude
+```
+
+To start an agent with it directly, add `--agent <name>`.
+
+From inside a session that is already running, ask the agent to do it:
+
+```text
+Run `npx skills use MaximilianoFelice/ai-toolset-hybrid@ai-toolset-harness-validate`
+and follow the prompt it prints. Validate OpenCode.
+```
+
+Nothing is added to your repository. A validation runs now and then, and a skill
+installed in a project adds its description to every session, so running it on
+demand is the better fit.
+
+### Installed in a project
 
 ```bash
 npx skills add MaximilianoFelice/ai-toolset-hybrid
 ```
 
-The skill is installed in `.agents/skills/`. A harness that reads another folder
-needs a link to it; the standard explains why.
-
-## Use it
-
-Ask your agent to validate a harness:
+The skill is installed in `.agents/skills/` and recorded in `skills-lock.json`. Then
+call it by name:
 
 ```text
 /ai-toolset-harness-validate opencode
 ```
 
-Without a harness name, the skill suggests one from the environment and asks you to
-confirm. It then:
+The `skills` CLI collects anonymous usage data. Set `DISABLE_TELEMETRY=1` to turn it
+off.
 
-1. walks the checklist for that harness and reports each feature as pass, gap,
-   accepted, unsupported or unknown;
-2. proposes a fix for each gap;
-3. applies only the fixes you approve.
+## What the skill does
 
-It does not change anything before you approve it.
+1. **Chooses the harness.** It uses the one you name. Without a name, it suggests
+   one from the environment and asks you to confirm.
+2. **Walks the checklist.** Feature by feature, it reports pass, gap, accepted,
+   unsupported or unknown, with the file that shows it. This step only reads.
+3. **Proposes fixes.** One per gap, each following the standard. It applies only
+   the ones you approve.
+
+## What it checks
+
+| # | Feature | How it is kept equal between harnesses |
+| --- | --- | --- |
+| 1 | Instructions | Shared: `AGENTS.md`, other file names link to it |
+| 2 | Skills | Shared: `.agents/skills/`, other folders link to it |
+| 3 | MCP servers | Translated: the same list, registered in each harness's file |
+| 4 | Subagents | Replicated: one copy per harness, each with an explicit model |
+| 5 | Permissions and sandboxing | Replicated: one intent in `AGENTS.md`, encoded per harness |
+| 6 | Hooks | Replicated: one script, registered per harness |
+| 7 | Plugins | Harness-only: recorded as an accepted difference |
+| 8 | Checks | Owned by the repository: tests, linting, CI |
+| 9 | User-level configuration | Holds no project behavior |
+| 10 | Environment configuration | Holds no project behavior |
+
+Differences a harness cannot avoid are recorded in `.agents/harness-exceptions.md`
+in the validated repository. The skill reports those as accepted.
+
+## Repository layout
+
+```text
+docs/standard.md                              The standard
+skills/ai-toolset-harness-validate/
+  SKILL.md                                    The skill
+  references/checklist.md                     What to check, per feature
+  references/harnesses.md                     Where each harness reads each feature
+```

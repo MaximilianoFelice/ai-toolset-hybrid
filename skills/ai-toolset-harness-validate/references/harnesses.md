@@ -28,7 +28,7 @@ Checked against the OpenCode 2 documentation and by test on version 2.4.2,
 | Feature | Project scope | User scope |
 | --- | --- | --- |
 | Instructions | `AGENTS.md`, read from the workspace directory upward. A directory without `AGENTS.md` falls back to `CLAUDE.md`. | `~/.config/opencode/AGENTS.md` |
-| Skills | `.agents/skills/` | |
+| Skills | `.opencode/skills/`; also reads `.agents/skills/` and `.claude/skills/` | `~/.config/opencode/skills/`; also reads `~/.agents/skills/` and `~/.claude/skills/` |
 | MCP servers | `mcp.servers` in `opencode.jsonc` | The same key in `~/.config/opencode/opencode.json` |
 | Subagents | `.opencode/agents/<name>.md`, or `agents.<id>` in `opencode.jsonc` | `~/.config/opencode/agents/` |
 | Permissions | `permissions` in `opencode.jsonc`, or per agent | The same key in the user file |
