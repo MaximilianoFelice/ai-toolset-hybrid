@@ -1,7 +1,8 @@
 # ai-toolset-hybrid
 
-A standard for repositories that several AI coding harnesses work in, and a skill
-that checks a repository against it.
+A standard for repositories that several AI coding harnesses work in, and two
+skills: one checks a repository against the standard, the other sets up the agents
+a project delegates to.
 
 > Status: draft 0.1.
 
@@ -17,7 +18,20 @@ The [standard](docs/standard.md) says what must be shared, what must be replicat
 per harness, and how to record the differences that cannot be removed. The skill
 checks one harness at a time against it.
 
-## Run the validation
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| `ai-toolset-harness-validate` | Checks one harness against the standard, feature by feature, and proposes fixes |
+| `ai-toolset-multiagent-setup` | Studies the project and proposes which agents it should delegate to, and on which model each runs |
+
+Both carry rules and a method, and no facts about any harness or model. They find
+those out each time they run.
+
+## Run a skill
+
+The examples use `ai-toolset-harness-validate`. The other skill runs the same way,
+with its own name.
 
 ### Without installing (recommended)
 
@@ -61,7 +75,7 @@ call it by name:
 The `skills` CLI collects anonymous usage data. Set `DISABLE_TELEMETRY=1` to turn it
 off.
 
-## What the skill does
+## What the validation does
 
 1. **Chooses the harness.** It uses the one you name. Without a name, it suggests
    one from the environment and asks you to confirm.
@@ -104,8 +118,10 @@ in the validated repository. The skill reports those as accepted.
 ```text
 docs/standard.md                              The standard
 skills/ai-toolset-harness-validate/
-  SKILL.md                                    The skill
+  SKILL.md                                    The validation skill
   references/checklist.md                     What to find out and evaluate, per feature
+skills/ai-toolset-multiagent-setup/
+  SKILL.md                                    The agent setup skill
 ```
 
 ## License
