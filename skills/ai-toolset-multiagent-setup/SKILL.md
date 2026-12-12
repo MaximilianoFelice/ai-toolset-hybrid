@@ -71,10 +71,21 @@ Read what the project already says about its work:
 - Anything that tells agents which engine to use or how to delegate. If it
   contradicts what you are about to propose, the user needs to know.
 
-If the harness keeps a record of past sessions, use it as evidence: what was
-delegated, to what, how long it ran, and what it consumed. A proposal grounded in
-what the project actually did is worth more than one grounded in what it might do.
-Read it without changing it.
+If the harness keeps a record of past sessions, it can serve as evidence: a
+proposal grounded in what the project actually did is worth more than one grounded
+in what it might do. That record is the user's own usage, not part of the
+repository, and it can be large, so handle it with care:
+
+- Ask first. Say what you would read and wait for the user's answer.
+- Read totals only: per session, which agent ran, on which engine, for how many
+  steps, and what it consumed. Do not read what was said in a session.
+- Look at recent sessions of this project only. A few weeks is enough to see the
+  pattern.
+- Query the record for those totals. Do not load it into your context.
+- Change nothing in it.
+
+If the user declines, or the harness keeps no record, work from the project alone
+and say that the proposal has no usage evidence behind it.
 
 ## Step 4: propose
 
