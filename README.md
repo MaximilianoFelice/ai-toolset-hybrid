@@ -107,3 +107,7 @@ skills/ai-toolset-harness-validate/
   SKILL.md                                    The skill
   references/checklist.md                     What to find out and evaluate, per feature
 ```
+
+## License
+
+[MIT](LICENSE).
