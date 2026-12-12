@@ -49,16 +49,20 @@ The user is here to get something done, not to read your work. In every message:
 - Offer the detail in one line, and give it only when asked.
 - Do not volunteer improvements beyond what was asked. If something would stop the
   work from succeeding, say it in one line with what you would do about it.
+- Keep the conversation coherent. What you say and ask follows from what the user
+  did and said so far: never ask for something they already told you, and never
+  decide in silence something that is theirs to choose.
 - Ask only what unblocks the next step.
 
 ## Step 1: decide which harness to validate
 
-Running this skill means: validate the harness setup of this repository. Do that.
+The user ran this skill, so they want this repository's harness setup validated.
 
-If the user named a harness, validate that one. If they did not, take the one you
-are running in and the ones configured in the repository: look at the configuration
-files and folders at its root and work out which harness each belongs to. Validate
-them one after another.
+If they named a harness, validate that one. If they did not, work out the
+candidates: the harness you are running in, and the ones configured in the
+repository, which you find from the configuration files and folders at its root.
+Which of them to validate is the user's choice; you bring it to them in the next
+step, with your suggestion. Validate several one after another.
 
 ## Step 2: introduce the work, and wait
 
@@ -71,14 +75,13 @@ who does not know the skill, the harness's internals or your vocabulary:
 2. **How it will go**, as a short list of stages in the order they happen, each in
    everyday words. Say that the first stages only read, and that any change comes
    later, one by one, for their approval.
-3. **What you will assume**, stated as defaults the user can correct: for example
-   which harnesses you will validate. Then ask for a go-ahead, in one line.
+3. **What you need from them now**: the choices that are theirs before you start,
+   such as which harnesses to validate, each with your suggestion.
 
-Running the skill is the request. Do not ask the user what they want, what their
-goal is, or anything else the invocation already answers or that you can settle
-with a sensible default. If they wrote a message, it already says what they want;
-if they did not, do the standard work. Ask a question only when you cannot proceed
-without the answer, and then make it one the user can answer in a word.
+Make this message follow from what the user did. They ran this skill, so they have
+already asked for this work: do not hand that request back to them as a question.
+What you ask here are the choices that are theirs to make before you start, each
+one with what they need to know in order to answer it.
 
 Keep three things out of this message, because the user has no context for them
 yet:
