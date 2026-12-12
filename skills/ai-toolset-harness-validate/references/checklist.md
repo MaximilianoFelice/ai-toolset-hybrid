@@ -52,8 +52,9 @@ Find out:
 
 The rules ask:
 - Without a shared format, each harness has its own copy, in its own folder.
-- Every harness configured in the repository offers the same set of agents, and
-  each agent behaves alike in all of them.
+- Every harness configured in the repository offers the same set of agents, with
+  the same names and roles. The model an agent runs on may differ between
+  harnesses: each one chooses from the models it can run.
 
 ## 5. Permissions and sandboxing
 

@@ -91,8 +91,9 @@ holds for it in this repository.
 - While agent definitions have no shared format, each harness keeps its own copy,
   in its own project folder and format. A shared folder would hold files that only
   one harness can read correctly.
-- Every harness configured in the repository offers the same set of agents, and
-  each agent behaves alike in all of them.
+- Every harness configured in the repository offers the same set of agents, with
+  the same names and roles. The model an agent runs on may differ between
+  harnesses: each one chooses from the models it can run.
 
 ### 5. Permissions and sandboxing (replicated)
 
